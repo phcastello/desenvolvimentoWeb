@@ -1,0 +1,33 @@
+@model ExemploMvc.Web.Models.TaskPageViewModel
+
+@{
+    ViewData["Title"] = "Tarefas";
+}
+
+<section class="tasks-page">
+    <h1>Tarefas</h1>
+
+    <form asp-controller="Tasks" asp-action="Create" method="post" class="task-form">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <label asp-for="Title"></label>
+        <input asp-for="Title" placeholder="Ex.: Estudar MVC" />
+        <span asp-validation-for="Title" class="error"></span>
+
+        <button type="submit">Adicionar tarefa</button>
+    </form>
+
+    @if (Model.Tasks.Count == 0)
+    {
+        <p class="empty-state">Nenhuma tarefa cadastrada.</p>
+    }
+    else
+    {
+        <ul class="task-list">
+            @foreach (var task in Model.Tasks)
+            {
+                <li>@task</li>
+            }
+        </ul>
+    }
+</section>
